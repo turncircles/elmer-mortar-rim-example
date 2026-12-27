@@ -1,0 +1,170 @@
+!------ Skeleton for body section -----
+Body 1
+  Name = magneta1
+End
+
+Body 2
+  Name = magneta2
+End
+
+Body 3
+  Name = airgaprotatinga1
+End
+
+Body 4
+  Name = airgaprotatinga2
+End
+
+Body 5
+  Name = airgaprotatinga3
+End
+
+Body 6
+  Name = terminala1
+End
+
+Body 7
+  Name = coila1
+End
+
+Body 8
+  Name = terminalb1
+End
+
+Body 9
+  Name = coilb1
+End
+
+Body 10
+  Name = terminalc1
+End
+
+Body 11
+  Name = coilc1
+End
+
+Body 12
+  Name = magnetb1
+End
+
+Body 13
+  Name = magnetb2
+End
+
+Body 14
+  Name = airgaprotatingb1
+End
+
+Body 15
+  Name = airgaprotatingb2
+End
+
+Body 16
+  Name = airgaprotatingb3
+End
+
+Body 17
+  Name = airboxa
+End
+
+Body 18
+  Name = airboxstatic
+End
+
+Body 19
+  Name = airboxb
+End
+
+Body 20
+  Name = backirona
+End
+
+Body 21
+  Name = backironb
+End
+
+!------ Skeleton for boundary section -----
+Boundary Condition 1
+  Name = slidingsurfacea
+End
+
+Boundary Condition 2
+  Name = slidingsurfaceb
+End
+
+Boundary Condition 3
+  Name = cutfacestart
+End
+
+Boundary Condition 4
+  Name = cutfaceend
+End
+
+Boundary Condition 5
+  Name = terminala1start
+End
+
+Boundary Condition 6
+  Name = terminala1end
+End
+
+Boundary Condition 7
+  Name = coila1start
+End
+
+Boundary Condition 8
+  Name = coila1end
+End
+
+Boundary Condition 9
+  Name = terminalb1start
+End
+
+Boundary Condition 10
+  Name = terminalb1end
+End
+
+Boundary Condition 11
+  Name = coilb1start
+End
+
+Boundary Condition 12
+  Name = coilb1end
+End
+
+Boundary Condition 13
+  Name = terminalc1start
+End
+
+Boundary Condition 14
+  Name = terminalc1end
+End
+
+Boundary Condition 15
+  Name = coilc1start
+End
+
+Boundary Condition 16
+  Name = coilc1end
+End
+
+Boundary Condition 17
+  Name = airboxbottom
+End
+
+Boundary Condition 18
+  Name = airboxtop
+End
+
+Boundary Condition 19
+  Name = airboxside
+End
+
+Boundary Condition 20
+  Name = airboxinternal
+End
+
+Boundary Condition 21
+  Name = airboxabinternal
+End
+

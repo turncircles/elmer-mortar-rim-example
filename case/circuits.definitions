@@ -1,0 +1,61 @@
+
+$ Circuits=1
+
+$ nvar = 18
+$ C.1.perm = zeros(nvar)
+$ C.1.variables = nvar
+$ C.1.A = zeros(nvar,nvar)
+$ C.1.B = zeros(nvar,nvar)
+$ C.1.Mre = zeros(nvar,nvar)
+$ C.1.Mim = zeros(nvar,nvar)
+
+$ C.1.name.1 = "i_component(1)"
+$ C.1.name.2 = "v_component(1)"
+$ C.1.name.3 = "i_component(2)"
+$ C.1.name.4 = "v_component(2)"
+$ C.1.name.5 = "i_component(3)"
+$ C.1.name.6 = "v_component(3)"
+$ C.1.name.7 = "ia"
+$ C.1.name.8 = "va"
+$ C.1.name.9 = "ib"
+$ C.1.name.10 = "vb"
+$ C.1.name.11 = "ic"
+$ C.1.name.12 = "vc"
+$ C.1.name.13 = "i_component(4)"
+$ C.1.name.14 = "v_component(4)"
+$ C.1.name.15 = "i_component(5)"
+$ C.1.name.16 = "v_component(5)"
+$ C.1.name.17 = "i_component(6)"
+$ C.1.name.18 = "v_component(6)"
+
+$ C.1.B(0,0) = 1
+$ C.1.B(0,6) = -1
+$ C.1.B(2,2) = 1
+$ C.1.B(2,8) = -1
+$ C.1.B(4,4) = 1
+$ C.1.B(4,10) = -1
+
+$ C.1.B(12,12) = 1
+$ C.1.B(12,6) = 1
+$ C.1.B(14,14) = 1
+$ C.1.B(14,8) = 1
+$ C.1.B(16,16) = 1
+$ C.1.B(16,10) = 1
+
+$ C.1.B(6,1) = 1
+$ C.1.B(6,7) = -1
+$ C.1.B(6,13) = 1
+$ C.1.B(7,3) = 1
+$ C.1.B(7,9) = -1
+$ C.1.B(7,15) = 1
+$ C.1.B(8,5) = 1
+$ C.1.B(8,11) = -1
+$ C.1.B(8,17) = 1
+
+$ C.1.B(9,6) = 1
+$ C.1.B(10,8) = 1
+$ C.1.B(11,10) = 1
+
+$ C.1.source.10 = "ia"
+$ C.1.source.11 = "ib"
+$ C.1.source.12 = "ic"

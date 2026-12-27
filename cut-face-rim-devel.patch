@@ -1,0 +1,77 @@
+diff --git a/fem/src/ProjectorUtils.F90 b/fem/src/ProjectorUtils.F90
+index 8ae5ec0..a6432da 100644
+--- a/fem/src/ProjectorUtils.F90
++++ b/fem/src/ProjectorUtils.F90
+@@ -506,7 +506,7 @@ CONTAINS
+      INTEGER, ALLOCATABLE :: BCOrdering(:), BCPriority(:)
+      LOGICAL :: NeedToGenerate, ComplexSumRow
+ 
+-     LOGICAL :: HaveMortarDiag, LumpedDiag, PerFlipActive, SkipConstrained
++     LOGICAL :: HaveMortarDiag, LumpedDiag, PerFlipActive, SkipConstrained, SkipConstrainedBC
+      LOGICAL, POINTER :: ConstrainedDof(:)
+ 
+      REAL(KIND=dp) :: MortarDiag, val, valsum, EpsVal
+@@ -760,6 +760,7 @@ CONTAINS
+ 
+        IF(constraint_ind > Model % NumberOfBCs + Model % NumberOfBodyForces ) THEN
+          ThisIsMortar = .FALSE.
++         SkipConstrainedBC = SkipConstrained
+          Reorder = .FALSE.
+          SumThis = .FALSE.
+          Atmp => Ctmp
+@@ -812,6 +813,11 @@ CONTAINS
+ 
+          IntegralBC = ListGetLogical( BC,'Integral BC',Found )
+ 
++         ! Rows of already constrained (Dirichlet) dofs are redundant when the two sides of
++         ! this BC match. Boundary-wise version of the solver keyword of the same name.
++         SkipConstrainedBC = SkipConstrained .OR. &
++             ListGetLogical( BC,'Skip Already Constrained Dofs',Found )
++
+          IF( Atmp % ProjectorType == PROJECTOR_TYPE_ROBIN ) THEN
+            ThisIsRobin = .TRUE.
+            Reorder = .FALSE.
+@@ -1145,7 +1151,7 @@ CONTAINS
+              kk = Perm(k)
+            END IF
+            IF( kk == 0 ) CYCLE
+-           IF ( SkipConstrained .AND. ConstrainedDof(kk) ) CYCLE
++           IF ( SkipConstrainedBC .AND. ConstrainedDof(kk) ) CYCLE
+          END IF
+ 
+          IF( SumThis ) THEN
+diff --git a/fem/src/SolveCore.F90 b/fem/src/SolveCore.F90
+index cffb835..f70cbb0 100644
+--- a/fem/src/SolveCore.F90
++++ b/fem/src/SolveCore.F90
+@@ -5681,7 +5681,7 @@ RECURSIVE SUBROUTINE SolveWithLinearRestriction( StiffMatrix, ForceVector, &
+       SkipConstraints, ResidualMode, BackRotation, SkipLoads, CalcLoads
+   INTEGER, POINTER :: UseIPerm(:), UsePerm(:)
+   REAL(KIND=dp), POINTER :: UseDiag(:)
+-  LOGICAL  :: Parallel, UseTreeGauge, NeedMassDampValues, DoOwnScaling
++  LOGICAL  :: Parallel, UseTreeGauge, NeedMassDampValues, DoOwnScaling, FixEmptyRows
+   LOGICAL, ALLOCATABLE :: TrueDof(:)
+   INTEGER, ALLOCATABLE :: Iperm(:)
+   REAL(KIND=dp) :: t0,rt0,st,rst
+@@ -5847,6 +5847,12 @@ RECURSIVE SUBROUTINE SolveWithLinearRestriction( StiffMatrix, ForceVector, &
+ 
+   UseTreeGauge = ListGetlogical(Params, 'Use Tree Gauge', Found )
+ 
++  ! Skipping constrained dofs leaves empty constraint rows: give them a unit diagonal
++  ! (multiplier = 0), otherwise the system is singular for direct solvers.
++  FixEmptyRows = UseTreeGauge .OR. &
++      ListGetLogical( Params,'Skip Already Constrained Dofs',Found ) .OR. &
++      ListCheckPresentAnyBC( CurrentModel,'Skip Already Constrained Dofs' )
++
+ !------------------------------------------------------------------------------
+ ! Put the RestMatrix to lower part of CollectionMatrix
+ !------------------------------------------------------------------------------
+@@ -5991,7 +5997,7 @@ RECURSIVE SUBROUTINE SolveWithLinearRestriction( StiffMatrix, ForceVector, &
+           NoEmptyRows = NoEmptyRows + 1
+           CollectionVector(k) = 0._dp
+ !          might not be the right thing to do in parallel!!
+-          IF(UseTreeGauge) THEN
++          IF(FixEmptyRows) THEN
+             CALL SetMatrixElement( CollectionMatrix,k,k,1._dp )
+           END IF
+         ELSE

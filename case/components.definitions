@@ -1,0 +1,37 @@
+
+Component 1
+  Name = "CoilA1"
+  Master Bodies(1) = 7
+  Coil Type = Massive
+End
+
+Component 2
+  Name = "CoilB1"
+  Master Bodies(1) = 9
+  Coil Type = Massive
+End
+
+Component 3
+  Name = "CoilC1"
+  Master Bodies(1) = 11
+  Coil Type = Massive
+End
+
+Component 4
+  Name = "TerminalA1"
+  Master Bodies(1) = 6
+  Coil Type = Massive
+End
+
+Component 5
+  Name = "TerminalB1"
+  Master Bodies(1) = 8
+  Coil Type = Massive
+End
+
+Component 6
+  Name = "TerminalC1"
+  Master Bodies(1) = 10
+  Coil Type = Massive
+End
+

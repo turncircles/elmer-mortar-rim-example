@@ -1,0 +1,168 @@
+
+Body 1
+  Name = magneta1
+  Equation = 2
+  Material = 3
+  Body Force = 2
+  Initial Condition = 1
+End
+
+Body 2
+  Name = magneta2
+  Equation = 2
+  Material = 2
+  Body Force = 2
+  Initial Condition = 1
+End
+
+Body 3
+  Name = airgaprotatinga1
+  Equation = 1
+  Material = 1
+  Body Force = 2
+  Initial Condition = 1
+End
+
+Body 4
+  Name = airgaprotatinga2
+  Equation = 1
+  Material = 1
+  Body Force = 2
+  Initial Condition = 1
+End
+
+Body 5
+  Name = airgaprotatinga3
+  Equation = 1
+  Material = 1
+  Body Force = 2
+  Initial Condition = 1
+End
+
+Body 6
+  Name = terminala1
+  Equation = 3
+  Material = 5
+  Body Force = 1
+  Initial Condition = 1
+End
+
+Body 7
+  Name = coila1
+  Equation = 3
+  Material = 5
+  Body Force = 1
+  Initial Condition = 1
+End
+
+Body 8
+  Name = terminalb1
+  Equation = 3
+  Material = 5
+  Body Force = 1
+  Initial Condition = 1
+End
+
+Body 9
+  Name = coilb1
+  Equation = 3
+  Material = 5
+  Body Force = 1
+  Initial Condition = 1
+End
+
+Body 10
+  Name = terminalc1
+  Equation = 3
+  Material = 5
+  Body Force = 1
+  Initial Condition = 1
+End
+
+Body 11
+  Name = coilc1
+  Equation = 3
+  Material = 5
+  Body Force = 1
+  Initial Condition = 1
+End
+
+Body 12
+  Name = magnetb1
+  Equation = 2
+  Material = 3
+  Body Force = 2
+  Initial Condition = 1
+End
+
+Body 13
+  Name = magnetb2
+  Equation = 2
+  Material = 2
+  Body Force = 2
+  Initial Condition = 1
+End
+
+Body 14
+  Name = airgaprotatingb1
+  Equation = 1
+  Material = 1
+  Body Force = 2
+  Initial Condition = 1
+End
+
+Body 15
+  Name = airgaprotatingb2
+  Equation = 1
+  Material = 1
+  Body Force = 2
+  Initial Condition = 1
+End
+
+Body 16
+  Name = airgaprotatingb3
+  Equation = 1
+  Material = 1
+  Body Force = 2
+  Initial Condition = 1
+End
+
+Body 17
+  Name = airboxa
+  Equation = 2
+  Material = 1
+  Body Force = 2
+  Initial Condition = 1
+End
+
+Body 18
+  Name = airboxstatic
+  Equation = 2
+  Material = 1
+  Initial Condition = 1
+End
+
+Body 19
+  Name = airboxb
+  Equation = 2
+  Material = 1
+  Body Force = 2
+  Initial Condition = 1
+End
+
+Body 20
+  Name = backirona
+  Equation = 2
+  Material = 4
+  Body Force = 2
+  Initial Condition = 1
+End
+
+Body 21
+  Name = backironb
+  Equation = 2
+  Material = 4
+  Body Force = 2
+  Initial Condition = 1
+End
+

@@ -1,0 +1,11 @@
+$ H_PM = 1074761.9
+$ sigma_cu = 56901795.3
+$ Ipeak = 0
+$ rpm = 6000
+$ pp = 6.0
+$ fel = rpm/60*pp
+$ deg_per_sec = rpm * 360 / 60
+$ RotorInitPos = 0
+$ nper = 30
+$ ncycle = 1.2
+$ dt = 1.0/(fel*nper)
